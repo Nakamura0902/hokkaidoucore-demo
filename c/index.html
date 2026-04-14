@@ -1,0 +1,562 @@
+<!--
+  ============================================================
+  Pattern C: ラグジュアリー&エディトリアル — 株式会社 北海道コア 改善デモ
+  ============================================================
+  コンセプト:
+  北海道の大自然・食・工芸を「食のカタログ誌」として表現する雑誌的レイアウト。
+  Shippori Mincho × ダークグリーン×クリーム×ゴールドで、
+  北海道素材の上質さと問屋としての目利き力を高級感たっぷりに伝える。
+
+  主な改善ポイント:
+  · 雑誌的ヒーロー（縦組み見出し+右大型画像）でB2Bバイヤーへの強い第一印象
+  · Manifestoセクションで企業哲学を詩的に表現、差別化ポイントを明確化
+  · 商品カテゴリを非対称グリッドで配置し、視覚的な動きと物語性を付与
+  · テキストと画像の交互オーバーラップでエディトリアルな読み応えを実現
+  · ゴールド×ダークグリーンで「北海道の自然 × プロフェッショナル」を表現
+
+  コピーの意図:
+  「北海道産素材を生かした物作りに特化」という哲学を、
+  「目利きの力と、誠実な仕事」というB2Bに響く言葉に昇華。
+  会社名・代表者名・連絡先・事業内容はすべて原文を尊重し保持。
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社 北海道コア | 北海道観光土産 総合問屋</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;800&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F4F1EA;
+      --cream2: #EBE7DC;
+      --text: #1E2A1C;
+      --muted: #6B7060;
+      --green: #1F4A2C;
+      --green2: #2A6040;
+      --gold: #A8822A;
+      --gold2: #C9A84C;
+      --black: #111810;
+      --white: #FDFBF6;
+      --border: #D8D2C2;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      line-height: 1.9;
+      letter-spacing: 0.03em;
+      overflow-x: hidden;
+    }
+    .min { font-family: 'Shippori Mincho B1', serif; }
+
+    /* HEADER */
+    #hdr {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      border-bottom: 1px solid transparent;
+      transition: background 0.5s, border-color 0.5s;
+    }
+    #hdr.scrolled {
+      background: rgba(244,241,234,0.96);
+      border-color: var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .hdr-logo {
+      font-family: 'Shippori Mincho B1', serif;
+      font-size: 1rem; font-weight: 600; letter-spacing: 0.14em;
+      color: #fff; text-decoration: none; transition: color 0.5s;
+    }
+    #hdr.scrolled .hdr-logo { color: var(--text); }
+    .hdr-nav { display: flex; align-items: center; gap: 2.5rem; }
+    .hdr-nav a {
+      font-size: 0.72rem; letter-spacing: 0.14em; color: rgba(255,255,255,0.7);
+      text-decoration: none; transition: color 0.3s;
+    }
+    #hdr.scrolled .hdr-nav a { color: var(--muted); }
+    .hdr-nav a:hover { color: var(--gold) !important; }
+    .btn-hdr {
+      border: 1px solid rgba(255,255,255,0.4) !important; color: white !important;
+      padding: 0.4rem 1.2rem; font-size: 0.7rem; letter-spacing: 0.12em;
+      transition: all 0.3s !important;
+    }
+    #hdr.scrolled .btn-hdr { border-color: var(--green) !important; color: var(--green) !important; }
+    .btn-hdr:hover { background: var(--green) !important; border-color: var(--green) !important; color: white !important; }
+    @media (max-width: 768px) { #hdr { padding: 1rem 1.5rem; } .hdr-nav { display: none; } }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 52% 48%;
+      overflow: hidden;
+    }
+    @media (max-width: 900px) { #hero { grid-template-columns: 1fr; min-height: auto; } }
+    .h-img-col { position: relative; overflow: hidden; }
+    .h-img {
+      width: 100%; height: 100%; min-height: 100vh; object-fit: cover;
+      display: block; filter: brightness(0.82) saturate(1.05);
+    }
+    @media (max-width: 900px) { .h-img { min-height: 55vw; height: 55vw; } }
+    .h-img-cap {
+      position: absolute; bottom: 2rem; left: 2rem;
+      font-size: 0.6rem; letter-spacing: 0.35em; color: rgba(255,255,255,0.5); text-transform: uppercase;
+    }
+    .h-txt-col {
+      background: var(--cream); display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 4rem 4rem 3.5rem; position: relative;
+    }
+    @media (max-width: 900px) { .h-txt-col { padding: 4rem 2rem 3rem; } }
+    .h-txt-col::before {
+      content: ''; position: absolute; left: 0; top: 15%; bottom: 15%;
+      width: 1px; background: var(--border);
+    }
+    @media (max-width: 900px) { .h-txt-col::before { display: none; } }
+    .h-eye {
+      font-size: 0.6rem; letter-spacing: 0.45em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2.5rem;
+      opacity: 0; animation: rf 1s ease 0.5s forwards;
+    }
+    .h-h1 {
+      font-family: 'Shippori Mincho B1', serif; font-weight: 800;
+      font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.4;
+      letter-spacing: 0.04em; margin-bottom: 2rem;
+      opacity: 0; animation: rf 1s ease 0.7s forwards;
+    }
+    .h-h1 em { font-style: normal; color: var(--green); }
+    .h-copy {
+      font-size: 0.87rem; color: var(--muted); line-height: 2.1;
+      max-width: 360px; margin-bottom: 2.8rem;
+      opacity: 0; animation: rf 1s ease 0.95s forwards;
+    }
+    .h-btns {
+      display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start;
+      opacity: 0; animation: rf 1s ease 1.1s forwards;
+    }
+    .btn-green {
+      display: inline-block; background: var(--green); color: white;
+      padding: 0.85rem 2.2rem; font-size: 0.78rem; letter-spacing: 0.18em;
+      text-decoration: none; transition: background 0.3s;
+    }
+    .btn-green:hover { background: var(--green2); }
+    .btn-tl {
+      font-size: 0.75rem; letter-spacing: 0.15em; color: var(--muted);
+      text-decoration: none; display: flex; align-items: center; gap: 0.6rem; transition: color 0.3s;
+    }
+    .btn-tl::after { content: '→'; }
+    .btn-tl:hover { color: var(--green); }
+    .h-vol {
+      position: absolute; bottom: 2rem; right: 2rem;
+      font-family: 'Shippori Mincho B1', serif; font-size: 5rem; font-weight: 800;
+      color: var(--cream2); letter-spacing: -0.02em; line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+    @media (max-width: 900px) { .h-vol { display: none; } }
+    @keyframes rf { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+    /* REVEAL */
+    .rv { opacity: 0; transform: translateY(26px); transition: opacity 0.9s cubic-bezier(0.23,1,0.32,1), transform 0.9s cubic-bezier(0.23,1,0.32,1); }
+    .rv.vis { opacity: 1; transform: translateY(0); }
+    .rv.d1 { transition-delay: 0.12s; } .rv.d2 { transition-delay: 0.24s; } .rv.d3 { transition-delay: 0.36s; }
+
+    /* MANIFESTO */
+    #manifesto { padding: 8rem 2rem; background: var(--white); }
+    .mf-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 110px 1fr; gap: 4rem; align-items: start;
+    }
+    @media (max-width: 700px) { .mf-inner { grid-template-columns: 1fr; gap: 2rem; } }
+    .mf-label {
+      font-size: 0.58rem; letter-spacing: 0.45em; color: var(--gold); text-transform: uppercase;
+      padding-top: 0.5rem; border-top: 1px solid var(--gold);
+    }
+    .mf-quote {
+      font-family: 'Shippori Mincho B1', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.6rem); font-weight: 600;
+      line-height: 1.7; letter-spacing: 0.04em;
+    }
+    .mf-quote em { font-style: normal; color: var(--green); border-bottom: 1px solid var(--green); }
+    .mf-sub { margin-top: 2rem; font-size: 0.87rem; color: var(--muted); line-height: 2.1; max-width: 560px; }
+    .mf-rule { width: 50px; height: 1px; background: var(--gold); margin: 2rem 0; }
+
+    /* PRODUCTS */
+    #products { padding: 7rem 2rem; background: var(--cream); }
+    .prod-hd {
+      max-width: 1100px; margin: 0 auto 4rem;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    @media (max-width: 700px) { .prod-hd { flex-direction: column; align-items: flex-start; gap: 1rem; } }
+    .sec-ey { font-size: 0.58rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .sec-t {
+      font-family: 'Shippori Mincho B1', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; line-height: 1.4; letter-spacing: 0.04em;
+    }
+    .prod-sub { font-size: 0.8rem; color: var(--muted); max-width: 300px; text-align: right; line-height: 1.9; }
+    @media (max-width: 700px) { .prod-sub { text-align: left; } }
+    /* Asymmetric grid */
+    .prod-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1.5rem;
+    }
+    @media (max-width: 900px) { .prod-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .prod-grid { grid-template-columns: 1fr; } }
+    .pi { background: var(--white); overflow: hidden; }
+    .pi-img { width: 100%; overflow: hidden; background: var(--cream2); }
+    .pi:nth-child(1) .pi-img { aspect-ratio: 3/2.2; }
+    .pi:nth-child(2) .pi-img { aspect-ratio: 1; }
+    .pi:nth-child(3) .pi-img { aspect-ratio: 4/3; }
+    .pi:nth-child(4) .pi-img { aspect-ratio: 1.2; }
+    .pi:nth-child(5) .pi-img { aspect-ratio: 1.2; }
+    .pi:nth-child(6) .pi-img { aspect-ratio: 4/3; }
+    .pi-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
+    .pi:hover .pi-img img { transform: scale(1.06); }
+    .pi-body { padding: 1.5rem 1.8rem; border-top: 1px solid var(--cream2); }
+    .pi-cat { font-size: 0.58rem; letter-spacing: 0.35em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.4rem; }
+    .pi-name { font-family: 'Shippori Mincho B1', serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .pi-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.9; }
+
+    /* FLOW */
+    #flow { padding: 7rem 0; background: var(--white); }
+    .flow-w { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .flow-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; margin-top: 4rem;
+    }
+    @media (max-width: 768px) { .flow-grid { grid-template-columns: 1fr; gap: 3rem; } }
+    .flow-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; filter: brightness(0.88); }
+    .flow-tl { position: relative; }
+    .flow-tl::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+    .fts { padding: 0 0 2rem 2.5rem; position: relative; }
+    .fts:last-child { padding-bottom: 0; }
+    .fts::before { content: ''; position: absolute; left: -4px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(168,130,42,0.2); }
+    .fts-n { font-size: 0.58rem; letter-spacing: 0.4em; color: var(--gold); margin-bottom: 0.3rem; }
+    .fts-h { font-family: 'Shippori Mincho B1', serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .fts-b { font-size: 0.8rem; color: var(--muted); line-height: 1.95; }
+    .flow-note {
+      margin-top: 3rem; padding: 1.2rem 1.5rem;
+      background: rgba(31,74,44,0.06); border-left: 3px solid var(--green);
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .flow-note strong { color: var(--green); }
+
+    /* ABOUT */
+    #about { padding: 7rem 0; background: var(--cream); }
+    .about-w { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 3rem; } }
+    .ab-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .ab-tbl { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+    .ab-tbl tr { border-bottom: 1px solid var(--border); }
+    .ab-tbl th { text-align: left; width: 38%; font-size: 0.7rem; color: var(--muted); padding: 0.85rem 1rem 0.85rem 0; font-weight: 400; letter-spacing: 0.06em; }
+    .ab-tbl td { font-size: 0.82rem; padding: 0.85rem 0; }
+    .ab-rule { width: 40px; height: 1px; background: var(--gold); margin: 1.2rem 0; }
+
+    /* CTA */
+    #cta { padding: 9rem 2rem; text-align: center; background: var(--cream2); position: relative; overflow: hidden; }
+    #cta::before {
+      content: '北海道'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-family: 'Shippori Mincho B1', serif; font-size: 20rem; font-weight: 800;
+      color: rgba(31,74,44,0.04); white-space: nowrap; pointer-events: none; user-select: none;
+    }
+    .cta-ey { font-size: 0.58rem; letter-spacing: 0.45em; color: var(--gold); margin-bottom: 1.5rem; }
+    .cta-t {
+      font-family: 'Shippori Mincho B1', serif;
+      font-size: clamp(1.8rem,4vw,3.2rem); font-weight: 600; line-height: 1.5;
+      margin-bottom: 1.5rem; position: relative;
+    }
+    .cta-b { font-size: 0.87rem; color: var(--muted); line-height: 2; margin-bottom: 3rem; }
+    .btn-cta-g2 {
+      display: inline-block; background: var(--green); color: white;
+      padding: 1rem 2.8rem; font-size: 0.8rem; letter-spacing: 0.2em; text-decoration: none;
+      transition: background 0.3s; margin: 0.3rem;
+    }
+    .btn-cta-g2:hover { background: var(--green2); }
+    .btn-cta-o2 {
+      display: inline-block; border: 1px solid var(--green); color: var(--green);
+      padding: 1rem 2.8rem; font-size: 0.8rem; letter-spacing: 0.2em; text-decoration: none;
+      transition: all 0.3s; margin: 0.3rem;
+    }
+    .btn-cta-o2:hover { background: var(--green); color: white; }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 3px solid var(--green);
+      padding: 5rem 2rem 2rem;
+    }
+    .ft-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; margin-bottom: 4rem;
+    }
+    @media (max-width: 768px) { .ft-inner { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .ft-bname { font-family: 'Shippori Mincho B1', serif; font-size: 1.15rem; font-weight: 600; color: #fff; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .ft-bsub { font-size: 0.6rem; letter-spacing: 0.35em; color: var(--gold2); margin-bottom: 1.2rem; }
+    .ft-bd { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 2; }
+    .ft-col h4 { font-size: 0.58rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 1.4rem; }
+    .ft-col a { display: block; font-size: 0.8rem; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 0.65rem; transition: color 0.3s; }
+    .ft-col a:hover { color: var(--gold2); }
+    .ft-info { font-size: 0.77rem; color: rgba(255,255,255,0.4); line-height: 2.1; }
+    .ft-rule { max-width: 1100px; margin: 0 auto 2rem; height: 1px; background: rgba(255,255,255,0.07); }
+    .ft-btm { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; font-size: 0.68rem; color: rgba(255,255,255,0.2); }
+    @media (max-width: 600px) { .ft-btm { flex-direction: column; gap: 0.4rem; } }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <a href="#" class="hdr-logo min">株式会社 北海道コア</a>
+  <nav class="hdr-nav">
+    <a href="#products">取扱商品</a>
+    <a href="#flow">製作フロー</a>
+    <a href="#about">会社概要</a>
+    <a href="mailto:info@hokkaido-core.com" class="btn-hdr">お問い合わせ</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="h-img-col">
+    <img src="https://hokkaido-core.com/wp-content/uploads/2020/04/syouhin950.jpg"
+         alt="北海道コアの商品" class="h-img" loading="eager"
+         onerror="this.src='https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1200&q=80'">
+    <span class="h-img-cap">Sapporo, Hokkaido — Products</span>
+  </div>
+  <div class="h-txt-col">
+    <p class="h-eye">Hokkaido Core Co., Ltd. · Sapporo</p>
+    <h1 class="h-h1 min">
+      北海道の素材を、<br>
+      <em>価値に変える</em>目利き。
+    </h1>
+    <p class="h-copy">
+      観光土産の総合問屋として、北海道産素材を活かした物作りに特化。どんどん新しいものを取り入れながら、バイヤーの期待を超える提案をし続けます。
+    </p>
+    <div class="h-btns">
+      <a href="#flow" class="btn-green">オリジナル製作を依頼する</a>
+      <a href="#products" class="btn-tl">取扱商品一覧を見る</a>
+    </div>
+    <div class="h-vol min">北海道</div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="mf-inner">
+    <div class="mf-label rv">Philosophy</div>
+    <div class="rv d1">
+      <blockquote class="mf-quote min">
+        北海道産素材を生かした<em>物作りに特化</em>しています。
+      </blockquote>
+      <div class="mf-rule"></div>
+      <p class="mf-sub">
+        株式会社 北海道コアは、観光土産の総合問屋として北海道が持つ素材の可能性を最大限に引き出すことに向き合い続けています。PB商品の開発から卸売まで、代表 工藤 晴男のもとで誠実な仕事を積み重ねています。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="prod-hd">
+    <div class="rv">
+      <p class="sec-ey">Products</p>
+      <h2 class="sec-t min">六つの<br>カテゴリ。</h2>
+    </div>
+    <p class="prod-sub rv d1">北海道産素材にこだわったPB商品中心。新商品は続々開発・入荷中。</p>
+  </div>
+  <div class="prod-grid" style="max-width:1100px;margin:0 auto;">
+    <div class="pi rv">
+      <div class="pi-img">
+        <img src="https://hokkaido-core.com/wp-content/uploads/2020/04/syouhin950.jpg"
+             alt="菓子" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80'">
+      </div>
+      <div class="pi-body">
+        <p class="pi-cat">Category 01</p>
+        <h3 class="pi-name min">菓子</h3>
+        <p class="pi-desc">北海道産素材を使った観光菓子。定番から新作まで豊富に揃えています。</p>
+      </div>
+    </div>
+    <div class="pi rv d1">
+      <div class="pi-img">
+        <img src="https://hokkaido-core.com/wp-content/uploads/2020/04/PB-1.png"
+             alt="海産加工品" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1606851091851-e8c8c0fca5ba?w=600&q=80'">
+      </div>
+      <div class="pi-body">
+        <p class="pi-cat">Category 02</p>
+        <h3 class="pi-name min">海産加工品</h3>
+        <p class="pi-desc">帆立干貝柱・ほたてのっけ飯・海鮮スープ。北の海の恵みを加工。</p>
+      </div>
+    </div>
+    <div class="pi rv d2">
+      <div class="pi-img">
+        <img src="https://hokkaido-core.com/img/orizinal.jpg"
+             alt="昆布" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1560985311-571cd67c9571?w=600&q=80'">
+      </div>
+      <div class="pi-body">
+        <p class="pi-cat">Category 03</p>
+        <h3 class="pi-name min">昆布</h3>
+        <p class="pi-desc">北海道産昆布を使った品質にこだわった加工品。</p>
+      </div>
+    </div>
+    <div class="pi rv">
+      <div class="pi-img">
+        <img src="https://hokkaido-core.com/wp-content/uploads/2020/04/syouhin950.jpg"
+             alt="農産加工品" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80'">
+      </div>
+      <div class="pi-body">
+        <p class="pi-cat">Category 04</p>
+        <h3 class="pi-name min">農産加工品</h3>
+        <p class="pi-desc">北海道の大地が育む農産物のオリジナル加工品。</p>
+      </div>
+    </div>
+    <div class="pi rv d1">
+      <div class="pi-img">
+        <img src="https://hokkaido-core.com/wp-content/uploads/2020/04/PB-1.png"
+             alt="アパレル" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=600&q=80'">
+      </div>
+      <div class="pi-body">
+        <p class="pi-cat">Category 05</p>
+        <h3 class="pi-name min">アパレル</h3>
+        <p class="pi-desc">Tシャツ・ぬいぐるみ。北海道テイストのアパレル商品。</p>
+      </div>
+    </div>
+    <div class="pi rv d2">
+      <div class="pi-img">
+        <img src="https://hokkaido-core.com/img/orizinal.jpg"
+             alt="雑貨" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1513519245088-0e12902e35a7?w=600&q=80'">
+      </div>
+      <div class="pi-body">
+        <p class="pi-cat">Category 06</p>
+        <h3 class="pi-name min">雑貨</h3>
+        <p class="pi-desc">ニットバッグ・彫金スプーン・ステッカー・ラベンダー製品など。</p>
+      </div>
+    </div>
+  </div>
+  <div class="rv" style="max-width:1100px;margin:2.5rem auto 0;text-align:center;">
+    <a href="https://hokkaidocore.theshop.jp" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:0.5rem;border-bottom:1px solid var(--gold);color:var(--gold);padding-bottom:2px;font-size:0.8rem;letter-spacing:0.15em;text-decoration:none;transition:color 0.3s;"
+       onmouseover="this.style.color='var(--green)';this.style.borderColor='var(--green)'"
+       onmouseout="this.style.color='var(--gold)';this.style.borderColor='var(--gold)'">
+      オンラインショップを見る →
+    </a>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="flow-w">
+    <div class="rv">
+      <p class="sec-ey">Original Order Flow</p>
+      <h2 class="sec-t min">6つのステップで、<br>理想の商品を。</h2>
+    </div>
+    <div class="flow-grid">
+      <div class="rv">
+        <img src="https://hokkaido-core.com/img/orizinal.jpg"
+             alt="オリジナル商品製作" class="flow-img" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1524749292158-7540c2494485?w=800&q=80'">
+      </div>
+      <div class="rv d1">
+        <div class="flow-tl">
+          <div class="fts"><p class="fts-n">STEP 01</p><h3 class="fts-h min">お問い合わせ</h3><p class="fts-b">電話・メール・Webフォームよりご相談ください。</p></div>
+          <div class="fts"><p class="fts-n">STEP 02</p><h3 class="fts-h min">お打ち合わせ</h3><p class="fts-b">製作内容・予算・納期を丁寧にヒアリングします。</p></div>
+          <div class="fts"><p class="fts-n">STEP 03</p><h3 class="fts-h min">企画・お見積もり</h3><p class="fts-b">企画書と見積書を提出いたします。</p></div>
+          <div class="fts"><p class="fts-n">STEP 04</p><h3 class="fts-h min">サンプル・デザイン製作</h3><p class="fts-b">何度か修正を重ねてから製作にかかります。ご安心ください。</p></div>
+          <div class="fts"><p class="fts-n">STEP 05</p><h3 class="fts-h min">納品</h3><p class="fts-b">ご指定の場所へ丁寧に納品いたします。</p></div>
+          <div class="fts"><p class="fts-n">STEP 06</p><h3 class="fts-h min">アフターフォロー</h3><p class="fts-b">納品後も継続してサポートいたします。</p></div>
+        </div>
+        <div class="flow-note">製作期間の目安: <strong>約1〜3ヶ月</strong>（依頼内容により変動）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-w">
+    <div class="about-grid">
+      <div class="rv">
+        <img src="https://hokkaido-core.com/wp-content/uploads/2025/02/ロゴ合体.jpg"
+             alt="株式会社 北海道コア" class="ab-img" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80'">
+      </div>
+      <div class="rv d1">
+        <p class="sec-ey">Company</p>
+        <h2 class="sec-t min" style="font-size:clamp(1.5rem,2.5vw,2rem);">会社概要</h2>
+        <div class="ab-rule"></div>
+        <table class="ab-tbl">
+          <tr><th>会社名</th><td>株式会社 北海道コア</td></tr>
+          <tr><th>代表取締役</th><td>工藤 晴男</td></tr>
+          <tr><th>所在地</th><td>〒062-0933<br>札幌市豊平区平岸3条7丁目9-8 及川ビル1F</td></tr>
+          <tr><th>TEL / FAX</th><td>011-807-4430 / 011-807-4431</td></tr>
+          <tr><th>メール</th><td>info@hokkaido-core.com</td></tr>
+          <tr><th>営業時間</th><td>9:00〜17:00（土日祝除く）</td></tr>
+          <tr><th>資本金</th><td>3,000千円</td></tr>
+          <tr><th>事業内容</th><td>総合観光土産卸、オリジナル商品開発</td></tr>
+          <tr><th>アクセス</th><td>地下鉄南北線 平岸駅より徒歩6分<br>駐車場完備</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="rv">
+    <p class="cta-ey">Contact Us</p>
+    <h2 class="cta-t min">北海道の素材で、<br>新しい商品を生み出しませんか。</h2>
+    <p class="cta-b">オリジナル商品製作・仕入れのご相談はお気軽に。</p>
+    <div>
+      <a href="mailto:info@hokkaido-core.com" class="btn-cta-g2">メールで問い合わせる</a>
+      <a href="https://hokkaido-core.com/?page_id=29" target="_blank" rel="noopener" class="btn-cta-o2">お問い合わせフォーム</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div>
+      <div class="ft-bname min">株式会社 北海道コア</div>
+      <div class="ft-bsub">HOKKAIDO CORE CO., LTD.</div>
+      <p class="ft-bd">北海道産素材を活かした物作りに特化した観光土産の総合問屋。札幌市豊平区より全国へ。</p>
+    </div>
+    <div class="ft-col">
+      <h4>Navigation</h4>
+      <a href="#manifesto">Philosophy</a>
+      <a href="#products">取扱商品</a>
+      <a href="#flow">製作フロー</a>
+      <a href="#about">会社概要</a>
+      <a href="https://hokkaidocore.theshop.jp" target="_blank" rel="noopener">オンラインショップ</a>
+    </div>
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <p class="ft-info">TEL: 011-807-4430<br>FAX: 011-807-4431<br>info@hokkaido-core.com<br>9:00〜17:00（土日祝除く）</p>
+    </div>
+  </div>
+  <div class="ft-rule"></div>
+  <div class="ft-btm">
+    <span>&copy; 株式会社 北海道コア</span>
+    <span>Sapporo, Hokkaido</span>
+  </div>
+</footer>
+
+<script>
+  const hdr = document.getElementById('hdr');
+  window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 60));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
